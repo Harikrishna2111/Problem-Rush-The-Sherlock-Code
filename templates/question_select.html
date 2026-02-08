@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Selection Board - 221B Baker Street</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                        "parchment": "#d9c5a3",
+                        "ink": "#2c2416",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Newsreader", serif
+    }
+.parchment-texture {
+    background-color: #d9c5a3;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCsOx8qKDrsi_grnHXzhUjPM5gN9iWBZoyt3P71GMvsgcTmfuQhOVf8UBCv-exGTnsfp6oisgtUz6d7hjpiYpq2_5YHgmzrQciBquhN-gLItM4zZkoHnbGuxY6o3RCxwpdc08iMdM7Y2eQXj4b2Th0kFidX0OQAS3TKReuVWF31qZZtiVdnYBnnDHo01Y-zAoHBH8UqPwOU6HfXxI1cBQAQc5jhEVvrfVcK90fYqSH_AVmGWg-4QfTQTMP7sxnN55cyZtYMGtHptl0z)
+    }
+.wood-texture {
+    background-color: #221c10;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDjT9Psre0V1QvP4LQS1peCXOZWoGdFwjlRbLDFI1gafloAY9SD3uFU_MKrwgb9Wshrz8dE4UlfeLhUSgmBKqRlMwoi7_ZX4VjrkjtNXAjgEVyQpsfJnQOzIP1YpxQ_1pXLu3XSjqDsGppePoVvW5lF9xdtgSmsa-BbCFSHYl5FoC2vsx1dQ7CFEGoXUMNSdJtiaJBG9wBE7d1WbzKGgVSXGgECZM-ogodpO7fjBIdpa7x010oTtgDKcXzRizwxSa_hGCzsNIAWB61U)
+    }
+.stamp-font {
+    font-variant: small-caps;
+    letter-spacing: 0.05em
+    }
+.selected-glow {
+    box-shadow: 0 0 20px 2px rgba(238, 173, 43, 0.4)
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-ink dark:text-parchment min-h-screen selection:bg-primary/30">
+<div class="relative flex h-auto min-h-screen w-full flex-col wood-texture overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#483c23] px-10 py-4 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">fingerprint</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-widest stamp-font">221B BAKER STREET</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-white/80 hover:text-primary text-sm font-medium transition-colors" href="#">Case Board</a>
+<a class="text-white/80 hover:text-primary text-sm font-medium transition-colors" href="#">Archives</a>
+<a class="text-white/80 hover:text-primary text-sm font-medium transition-colors" href="#">Rules</a>
+</nav>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded h-10 w-10 bg-[#483c23] hover:bg-[#5a4b2c] text-white transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded bg-primary flex items-center justify-center text-background-dark font-bold shadow-lg">
+                            SH
+                        </div>
+</div>
+</div>
+</header>
+<main class="px-6 md:px-20 lg:px-40 flex flex-1 justify-center py-10">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<!-- Hero Section -->
+<div class="flex flex-col gap-4 p-4 text-center mb-8">
+<h1 class="text-white text-5xl md:text-6xl font-black leading-tight tracking-tight uppercase stamp-font italic">
+                            Case Selection Board
+                        </h1>
+<div class="flex flex-col items-center gap-2">
+<p class="text-primary text-lg font-medium italic">Choose your investigation carefully. This decision is final.</p>
+<div class="h-px w-32 bg-primary/40 mt-2"></div>
+</div>
+</div>
+<!-- Case Selection Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 p-4">
+<!-- Case 01 -->
+<div class="group flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl border-2 border-transparent hover:border-primary/30 transition-all cursor-pointer transform hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #01</span>
+<span class="px-2 py-0.5 rounded-sm bg-green-800/20 text-green-900 text-[10px] font-bold uppercase border border-green-800/30">Routine</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10 relative overflow-hidden">
+<span class="material-symbols-outlined text-6xl text-ink/10 absolute -rotate-12">description</span>
+<p class="text-ink text-4xl font-black stamp-font opacity-80">100</p>
+<div class="absolute bottom-2 right-2 opacity-20">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Lost Heirloom</p>
+<p class="text-ink/60 text-xs font-medium italic">Available</p>
+</div>
+</div>
+<!-- Case 02 (Selected) -->
+<div class="relative flex flex-col gap-3 p-4 parchment-texture rounded shadow-2xl border-4 border-primary selected-glow cursor-default">
+<div class="absolute -top-3 -right-3 bg-primary text-background-dark p-1 rounded shadow-lg z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-80">Dossier #02</span>
+<span class="px-2 py-0.5 rounded-sm bg-amber-600/20 text-amber-900 text-[10px] font-bold uppercase border border-amber-600/30">Perplexing</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/20 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5"></div>
+<span class="material-symbols-outlined text-6xl text-ink/20 absolute -rotate-12">menu_book</span>
+<p class="text-ink text-4xl font-black stamp-font underline decoration-primary decoration-4">250</p>
+<div class="absolute top-2 left-2">
+<span class="text-[8px] font-bold uppercase tracking-[0.2em] text-primary/80">SELECTED</span>
+</div>
+</div>
+<div class="border-t border-ink/30 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Copper Beeches</p>
+<p class="text-primary text-xs font-bold italic">Locked In</p>
+</div>
+</div>
+<!-- Case 03 (Dimmed) -->
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] filter border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #03</span>
+<span class="px-2 py-0.5 rounded-sm bg-red-900/20 text-red-900 text-[10px] font-bold uppercase border border-red-900/30">Critical</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10 relative overflow-hidden">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">500</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">A Study in Scarlet</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<!-- Case 04 (Dimmed) -->
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #04</span>
+<span class="px-2 py-0.5 rounded-sm bg-green-800/20 text-green-900 text-[10px] font-bold uppercase border border-green-800/30">Routine</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10 relative overflow-hidden">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">100</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Empty House</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<!-- Case 05 (Dimmed) -->
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #05</span>
+<span class="px-2 py-0.5 rounded-sm bg-amber-600/20 text-amber-900 text-[10px] font-bold uppercase border border-amber-600/30">Perplexing</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10 relative overflow-hidden">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">250</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Blue Carbuncle</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #06</span>
+<span class="px-2 py-0.5 rounded-sm bg-amber-600/20 text-amber-900 text-[10px] font-bold uppercase border border-amber-600/30">Perplexing</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">250</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Final Problem</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #07</span>
+<span class="px-2 py-0.5 rounded-sm bg-red-900/20 text-red-900 text-[10px] font-bold uppercase border border-red-900/30">Critical</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">500</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Dancing Men</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #08</span>
+<span class="px-2 py-0.5 rounded-sm bg-green-800/20 text-green-900 text-[10px] font-bold uppercase border border-green-800/30">Routine</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">100</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">Silver Blaze</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #09</span>
+<span class="px-2 py-0.5 rounded-sm bg-amber-600/20 text-amber-900 text-[10px] font-bold uppercase border border-amber-600/30">Perplexing</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">250</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Mazarin Stone</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 parchment-texture rounded shadow-xl opacity-40 grayscale-[0.5] border-2 border-transparent">
+<div class="flex justify-between items-start">
+<span class="text-ink text-xs font-bold uppercase tracking-tighter opacity-60">Dossier #10</span>
+<span class="px-2 py-0.5 rounded-sm bg-red-900/20 text-red-900 text-[10px] font-bold uppercase border border-red-900/30">Critical</span>
+</div>
+<div class="aspect-[3/4] w-full bg-[#c2b08e] rounded-sm flex items-center justify-center border border-ink/10">
+<p class="text-ink text-4xl font-black stamp-font opacity-80">500</p>
+</div>
+<div class="border-t border-ink/20 pt-2">
+<p class="text-ink text-lg font-bold stamp-font">The Sussex Vampire</p>
+<p class="text-ink/60 text-xs font-medium italic">Unavailable</p>
+</div>
+</div>
+</div>
+<!-- Investigation Portal Section (Envelope style) -->
+<div class="p-4 mt-12 @container">
+<div class="relative flex flex-col items-center gap-6 rounded-lg border-4 border-dashed border-[#483c23] bg-[#2d2518] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
+<!-- Wax Seal Decoration -->
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center">
+<div class="w-16 h-16 bg-red-900 rounded-full flex items-center justify-center shadow-lg border-2 border-red-950">
+<span class="text-white text-3xl font-bold tracking-tighter">B</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col items-center gap-2 text-center">
+<h3 class="text-primary text-2xl font-black stamp-font uppercase tracking-widest">Investigation Portal</h3>
+<p class="text-parchment/80 text-lg font-normal max-w-2xl italic leading-relaxed">
+                                    The seal has been broken. Your HackerRank link for <span class="text-white font-bold underline">Case 02: The Copper Beeches</span> is ready for investigation.
+                                </p>
+</div>
+<div class="flex flex-col items-center gap-4 w-full">
+<div class="bg-black/40 border border-[#483c23] p-4 rounded w-full max-w-md flex justify-between items-center group">
+<code class="text-primary/70 font-mono text-sm truncate">hackerrank.com/cases/221b-02-a1b2c3d4</code>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+<button class="group flex min-w-[200px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-primary text-background-dark text-lg font-black stamp-font shadow-[0_5px_0_#b37f1a] active:translate-y-1 active:shadow-none transition-all">
+<span class="flex items-center gap-2">
+                                        Enter Portal <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Warning -->
+<footer class="mt-8 mb-12 flex flex-col items-center gap-4">
+<div class="flex items-center gap-4 opacity-40">
+<div class="h-px w-24 bg-parchment"></div>
+<span class="material-symbols-outlined text-sm">emergency_home</span>
+<div class="h-px w-24 bg-parchment"></div>
+</div>
+<p class="text-parchment/40 text-sm font-medium leading-normal text-center max-w-lg">
+                            "When you have eliminated the impossible, whatever remains, however improbable, must be the truth."
+                        </p>
+<p class="text-red-900/60 text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 border border-red-900/20 rounded">
+                            Notice: Once a case is chosen, it cannot be changed. Proceed with caution, Detective.
+                        </p>
+</footer>
+</div>
+</main>
+</div>
+</div>
+<!-- Background Map Texture Overlay -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[-1] bg-center bg-cover" data-alt="Old Victorian London street map" data-location="London" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByWE-fuTYr9Od3rroYudeJv_j6ZoZK1GpPyPuMVescvFz7Nnx0BQmOz8dsCZjonCUhkWuvGAr20596TRwlF1KO3sM3hIvnl01KYkVDOau42GMX3dDE0OCUTLTGM3Jucv_jJsYwNDH0XU_q3ytUiLg-k_4e0QYjA03Gr8w-JVO17clJ0Q51sz0aEwP3VkbseEpxrH5lRH1Cv6DiFXL5hmPbkzvqo2H3saEnxac92VtQACMDx7N29cUfFzL5LD_EFr1zZfWx4gkSep44');"></div>
+</body></html>

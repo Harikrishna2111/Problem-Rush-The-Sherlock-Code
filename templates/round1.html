@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Round 1 Case Files Overview | 221B Coding Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.investigation-board {
+    background-image: radial-gradient(circle at 50% 50%, rgba(34, 28, 16, 0.8) 0%, rgba(18, 15, 8, 1) 100%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuAHRtySxs9cLoeOHWc6qE7KOpdryb421yc0JSO2P9SUls601a39JcQUJ08tZMCX1aZD1DEp49wwRA_yPRopUTQ4Uo-UyxxF1gnCf3sjNvqrtBDU8Ka4So9MoX2CMAM25Fp3XCyIDUOF0SWh6wsCgTYvZNtGEdef6hgv0W5tpZDM39lLD_2Nk2JjldQnSy3udVEKiwanjJuAJIpm35K4A8543fNPPmGtoPe0VFYYZ-xchz319ua8sZXQ6tSeeeJy4pU9Zxn3GS273GXX)
+    }
+.manila-texture {
+    background-color: #e5d3b3;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAEG4DkdUI4Qkk3pHnIdlNvW23CNN3833XXbF1lN98Vjk_YUVf5PoqKWrcUQaXYwxmkBd_zcOMs8L5gO_fS2Ulc3LlKYmccvVuTtwx1FLvEnx8NCYOYRMiQkUcHVQeaLXjG4AlLqbYnbC0VZ01PSrACxVb8U8SXGPwXHW4W2yzDVvciaWoAGZZnsKp7ptbqDIu8a1_9bY3EN0n9lSD8tthZEJWsKAHGjvwGsqm6UvbXROidar1v6Qzc2zaA7BIZh2Wm715942G4URfj)
+    }
+.manila-texture-dark {
+    background-color: #3d3424;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBZa3KTuFJuUI0S3Oc02cYuCwIdY2D7tqeAsQzqZWOxSgIWljQyNJ4UShQkIU_c4kFnFoUKVo4w_fNM7yNcP_etj6_l2xWe0kczJCYRQNXzicA2m2eAau49hbzbFi31mv9EpnBfc8J4WX6uOtyu2zL96pY0LU_3f1JshFzoMaqbAxDJUx91aDjqoSqcnnpaaLAjDKVjPFDTKdjsmGtA6ws3OcfV_73EKKeoF13KSSs9cU_TFTVpXYOxyw22IDdzfAUKmeblOjHc5qS1)
+    }
+.brass-glow {
+    box-shadow: 0 0 15px rgba(238, 173, 43, 0.4)
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col investigation-board overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 md:px-20 py-4 bg-black/20 backdrop-blur-sm sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">fingerprint</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight uppercase">221B Coding Academy</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-10 mr-10">
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium tracking-wide uppercase" href="#">Dossier</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium tracking-wide uppercase" href="#">Archives</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium tracking-wide uppercase" href="#">Leaderboard</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium tracking-wide uppercase" href="#">Codex</a>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<div class="bg-primary/20 border border-primary/30 rounded-full size-10 flex items-center justify-center overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Classic detective style profile avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjsF7dIcpta7I9Dy1p8gef5daDYUbRYXvd12Dg1T96lbpG7xbCR4MjSzVtAyDRh7_FWD4AmmtrAVO1nxOmdt04tt0jOM7WsyAPaqQeY_3mIfoVwGv1MpjuqiBiIxVjBq2-P0iv6iAC5dTFnWU_7tIWPfSKPL7E91w9MymQWojeH0bb0aDaw3qzGlmkt2ILFRWY2jeSJqYtED5HtAdFE55NfVDDzW_fMfxF4GpFZCOiD6JxK5mhdvQvdt8O-YbnwgdEPK05OWqQnwWs"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col max-w-7xl mx-auto w-full px-6 md:px-10 py-12">
+<!-- Main Title & Context -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12 border-l-4 border-primary pl-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-white text-5xl md:text-6xl font-black leading-tight tracking-tight italic">Round 1 – The Case Files</h1>
+<p class="text-primary text-xl font-medium tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined">info</span>
+                            Each case must be solved in order.
+                        </p>
+</div>
+<button class="group flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg text-white font-bold transition-all">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">gavel</span>
+<span>View Competition Rules</span>
+</button>
+</div>
+<!-- Case Investigation Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 p-2">
+<!-- Case 01: Completed -->
+<div class="relative group">
+<div class="manila-texture-dark p-6 rounded-lg aspect-[3/4] flex flex-col justify-between border-2 border-white/5 rotate-[-2deg] opacity-70 grayscale-[0.5] transition-all">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-white/40">File No. 221-01</span>
+<span class="material-symbols-outlined text-green-500 fill-1">check_circle</span>
+</div>
+<div class="mt-8">
+<h3 class="text-white text-xl font-bold leading-tight mb-2">The Scytale Cipher</h3>
+<div class="h-[2px] w-12 bg-green-500/50 mb-4"></div>
+<p class="text-white/60 text-sm italic">"A simple twist of the rod reveals the secret."</p>
+</div>
+<div class="mt-auto">
+<span class="inline-block px-3 py-1 bg-green-900/30 border border-green-500/30 text-green-400 text-[10px] font-bold uppercase rounded">Solved 100%</span>
+</div>
+</div>
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-800/80 px-4 py-1 text-[10px] font-bold text-white uppercase tracking-tighter rotate-1">Closed</div>
+</div>
+<!-- Case 02: Active -->
+<div class="relative group">
+<div class="manila-texture p-6 rounded-lg aspect-[3/4] flex flex-col justify-between border-4 border-primary brass-glow rotate-[1deg] scale-105 z-10 transition-all hover:rotate-0">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-black/60">File No. 221-02</span>
+<span class="material-symbols-outlined text-primary animate-pulse">priority_high</span>
+</div>
+<div class="mt-8">
+<h3 class="text-gray-900 text-2xl font-black leading-tight mb-2">The Dancing Men</h3>
+<div class="h-[3px] w-16 bg-primary mb-4"></div>
+<p class="text-gray-800 text-sm font-medium italic">"Strange stick figures appear on the sundial..."</p>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<div class="flex items-center gap-2 text-amber-900 text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>Time Sensitive</span>
+</div>
+<button class="w-full bg-background-dark text-primary font-black py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-black transition-colors group">
+<span>Enter Case 02</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</div>
+<div class="absolute -top-4 left-4 bg-primary px-4 py-1 text-[12px] font-black text-black uppercase tracking-widest shadow-lg -rotate-3">Active File</div>
+</div>
+<!-- Case 03: Locked -->
+<div class="relative group">
+<div class="bg-black/40 border border-white/10 p-6 rounded-lg aspect-[3/4] flex flex-col justify-between rotate-[-1deg] transition-all overflow-hidden">
+<div class="absolute inset-0 bg-repeat opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvRWAuIncixsTUHdzPY3NdKD_KeCqGfOy10o9vhQSotKI7HP_hWzgdE_SDwZZOb6caplS-tuKduxdW1Bo4FB0FcAcOovtwY1PCRK0ZaL5N9mpH4s_7Gmt9BoitCbZRfdy_t6H-UJcBZJP8Y_b06hhEkCR6uB_vwzJC-InJvDbmukkkis0HPp5hPLG50dNruM77o7yBy21RSOF6FoXnMjo0HODSWJX9rbJWUXL34Olep1g8vWbAtBUHcQc6rGQ3lWioU2Sxg8vStkLt');"></div>
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-white/20">File No. 221-03</span>
+<span class="material-symbols-outlined text-white/20">lock</span>
+</div>
+<div class="mt-8 blur-[2px] select-none">
+<h3 class="text-white/30 text-xl font-bold leading-tight mb-2">Classified Dossier</h3>
+<div class="h-[2px] w-12 bg-white/10 mb-4"></div>
+<p class="text-white/20 text-sm italic">"Encrypted metadata hidden within..."</p>
+</div>
+<div class="mt-auto">
+<p class="text-white/30 text-[10px] font-bold uppercase tracking-widest">Locked: Complete Case 02</p>
+</div>
+</div>
+</div>
+<!-- Case 04: Locked -->
+<div class="relative group">
+<div class="bg-black/40 border border-white/10 p-6 rounded-lg aspect-[3/4] flex flex-col justify-between rotate-[2deg] transition-all overflow-hidden">
+<div class="absolute inset-0 bg-repeat opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhTS3PA9iABY84Q_kPfXYmKjaSViSkhLbA1XHYS1ft7aSZ7Sl8OYYMCpS5H9LSYwZY1WELYVXM_dVCqpzKZg9tDQi0BoQI9mlF6HWhCNxJlPCOv02hYXk5Ph-7OLkPT9b5xAfQVzTqOS0Wyp-n0v3o3uGT3JfjsbbFIStkHzEGyLE94j2UsYjTfv04OwoX2aQWQjDpxmUnh-sjC0hIA4f-ckpBSh5qEOB_aWZly2veL0noRQ_JqopLnLcHiXrYBN8wIoM4PslXxHoO');"></div>
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-white/20">File No. 221-04</span>
+<span class="material-symbols-outlined text-white/20">lock</span>
+</div>
+<div class="mt-8 blur-[2px] select-none">
+<h3 class="text-white/30 text-xl font-bold leading-tight mb-2">Classified Dossier</h3>
+<div class="h-[2px] w-12 bg-white/10 mb-4"></div>
+<p class="text-white/20 text-sm italic">"The mystery of the missing key..."</p>
+</div>
+<div class="mt-auto">
+<p class="text-white/30 text-[10px] font-bold uppercase tracking-widest">Locked: Complete Case 03</p>
+</div>
+</div>
+</div>
+<!-- Case 05: Locked -->
+<div class="relative group">
+<div class="bg-black/40 border border-white/10 p-6 rounded-lg aspect-[3/4] flex flex-col justify-between rotate-[-1deg] transition-all overflow-hidden">
+<div class="absolute inset-0 bg-repeat opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCra872jt0loo-AKLCqTgXQF0CyW5325M4pyxmC-eHUxFPhqYwqoiSoDzY-lxm11y7UtNOoqZ75AyoYFuP3yP_TlkLz-XJDz_fchfW728QkZ2av7W1ls0bDreQ5jQhStSEY_jJOoNFmnboDPiLxFJtjcNvmqrDrFbdyP00ZFn_oqnFoDqK50htZkpX9yka0FmPeysHG2o0mKILL1PcyOhAcM1iFaJGC_ObV0v_YlvhDbj_Im_9OfhXZvQ7kWdoTtHo_ot3aEhG9dsWx');"></div>
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold uppercase tracking-widest text-white/20">File No. 221-05</span>
+<span class="material-symbols-outlined text-white/20">lock</span>
+</div>
+<div class="mt-8 blur-[2px] select-none">
+<h3 class="text-white/30 text-xl font-bold leading-tight mb-2">Final Resolution</h3>
+<div class="h-[2px] w-12 bg-white/10 mb-4"></div>
+<p class="text-white/20 text-sm italic">"The ultimate truth revealed."</p>
+</div>
+<div class="mt-auto">
+<p class="text-white/30 text-[10px] font-bold uppercase tracking-widest">Locked: Final Stage</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Note -->
+<footer class="mt-20 flex flex-col items-center gap-4 py-8 border-t border-white/5">
+<div class="flex items-center gap-6 opacity-40">
+<div class="h-[1px] w-24 bg-primary"></div>
+<p class="text-primary text-sm italic font-medium tracking-widest uppercase">
+                            Only one case is active at a time. Choose wisely.
+                        </p>
+<div class="h-[1px] w-24 bg-primary"></div>
+</div>
+<p class="text-white/20 text-xs font-medium uppercase tracking-[0.2em] mt-4">
+                        © 1895 Baker Street Coding Society. All Rights Reserved.
+                    </p>
+</footer>
+</main>
+</div>
+</div>
+</body></html>

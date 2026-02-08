@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Status Report | 221B Coding Collective</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Newsreader", serif
+    }
+.parchment-texture {
+    background-color: #f4ecd8;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBxV6ELwNr-hqfZToZP8OzSPvSXAH17l5imrlpVzAo-LIQ0kVrUhIINALZB_KQ7KaJ3MtLZ01cmW-r5lPyoDgxB2o5UnaP1ufMSeKm4kVa8cLq0hIiEgvFkVysoD5dnBSWArnOhpEYOsdtHVnMNzgyLj2-1-dRvQeaZnAdEk2uXpmADlRaJfBix40Ny9Qqb07-P_SDH-wWX11PfayT5UG1_QJdp8YpH_vHXcCRih6Rcm26fdCkaj88mvSXpVxYZyo8jcZz-WQyNB0DB);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 100px rgba(0, 0, 0, 0.05)
+    }
+.stamp-solved {
+    border: 4px double #4d7c0f;
+    color: #4d7c0f;
+    transform: rotate(-12deg);
+    opacity: 0.8;
+    mix-blend-mode: multiply
+    }
+.stamp-points {
+    border: 3px solid #b91c1c;
+    color: #b91c1c;
+    transform: rotate(5deg);
+    opacity: 0.9;
+    mix-blend-mode: multiply
+    }
+.detective-bg {
+    background: linear-gradient(rgba(34, 28, 16, 0.92), rgba(34, 28, 16, 0.92)), url(https://images.unsplash.com/photo-1585338107529-13afc5f0141f?q=80&w=1974&auto=format&fit=crop);
+    background-size: cover;
+    background-position: center
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden detective-bg" data-alt="Dark moody detective office background with wood textures">
+<!-- Header / Navigation -->
+<header class="flex items-center justify-between border-b border-white/10 px-6 py-4 backdrop-blur-sm bg-black/20">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">travel_explore</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">221B Coding Collective</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Case Files</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Evidence Locker</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Leaderboard</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">The Yard</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-white/5 hover:bg-white/10 text-white transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full border border-primary/50 overflow-hidden bg-white/10">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Victorian gentleman portrait in a profile circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuBFeKQL_7QGJRsbmlUpK6vF8uBrdmBEaz8MSj9Y0DnkSYKxEs3jgYD32j2I0cmnTISW0Rfd5lqkg50ZNVQbOrWAdMa1_XInLHCJGgji1kpXFGmn5XlFbRWfPuApW4KjG-mZume24ihsBkF54GqoZvZXA_xEP5p6J_AdyQznf-cv7giWLNYlQl9YDgcBwY2Yjbd22SVkapGexQRJoKebfJHSq44AkqhlLxq1-IRgC1AZlJmvfDh2MOiHKihPNqn8c7UyjNhq6aaZ-K"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12">
+<!-- Page Title Area -->
+<div class="w-full max-w-4xl mb-8 text-center md:text-left">
+<h1 class="text-4xl md:text-5xl font-black text-white mb-2">Case Status</h1>
+<p class="text-primary/80 text-lg italic">Your submission is under investigation by the Yard's finest.</p>
+</div>
+<!-- The Official Report (Main Card) -->
+<div class="relative w-full max-w-4xl parchment-texture rounded-sm p-8 md:p-16 text-slate-800 shadow-2xl overflow-hidden">
+<!-- Top Decorative Border -->
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary/40 via-primary/20 to-primary/40"></div>
+<div class="flex flex-col md:flex-row justify-between items-start border-b-2 border-slate-300 pb-8 mb-8">
+<div class="space-y-2">
+<p class="uppercase tracking-widest text-xs font-bold text-slate-500">Official Case Report</p>
+<h3 class="text-3xl font-bold italic">The Adventure of the Missing Bitmask</h3>
+<div class="flex flex-wrap gap-4 mt-4">
+<span class="px-3 py-1 bg-slate-200 rounded text-sm font-semibold uppercase">ID: #221B-42</span>
+<span class="px-3 py-1 bg-slate-200 rounded text-sm font-semibold uppercase border border-slate-400">Difficulty: Hard</span>
+</div>
+</div>
+<div class="mt-6 md:mt-0 text-right">
+<p class="text-sm font-bold text-slate-600">Assigned Points</p>
+<p class="text-4xl font-black text-slate-900">100.00</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 py-8 relative">
+<!-- Left Column: Details -->
+<div class="space-y-6">
+<div>
+<h4 class="text-sm font-bold uppercase text-slate-500 mb-2">Detective Notes</h4>
+<p class="leading-relaxed text-lg">
+                                The suspect utilized an intricate series of logical shifts and XOR operations to obscure the primary key. Upon rigorous examination of the stack trace, the submission demonstrated a profound understanding of memory allocation and pointer arithmetic.
+                            </p>
+</div>
+<div class="pt-4">
+<h4 class="text-sm font-bold uppercase text-slate-500 mb-2">Execution Metrics</h4>
+<ul class="space-y-2 text-sm">
+<li class="flex justify-between border-b border-slate-200 pb-1">
+<span>Runtime</span>
+<span class="font-mono">14ms</span>
+</li>
+<li class="flex justify-between border-b border-slate-200 pb-1">
+<span>Memory Usage</span>
+<span class="font-mono">4.2MB</span>
+</li>
+<li class="flex justify-between border-b border-slate-200 pb-1">
+<span>Tests Passed</span>
+<span class="font-mono">42 / 42</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Column: Stamps / Status -->
+<div class="flex flex-col items-center justify-center space-y-12 relative min-h-[200px]">
+<!-- Solved Stamp -->
+<div class="stamp-solved px-8 py-3 rounded-lg flex flex-col items-center border-dashed">
+<span class="text-5xl font-black tracking-tighter uppercase">Solved</span>
+<span class="text-xs font-bold uppercase tracking-widest mt-1">Confirmed Case Closed</span>
+</div>
+<!-- Points Earned Stamp -->
+<div class="stamp-points px-6 py-4 rounded-sm flex flex-col items-center justify-center border-2 rotate-6">
+<span class="text-sm font-bold uppercase">Points Earned</span>
+<span class="text-5xl font-black">85</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter mt-1">Official Verification Seal</span>
+</div>
+</div>
+</div>
+<!-- Document Footer -->
+<div class="mt-12 pt-8 border-t border-slate-300 flex flex-col items-center space-y-4">
+<p class="text-sm italic text-slate-600 max-w-md text-center">
+                        All submissions are verified by the investigation committee. Any discrepancies should be reported to the Chief Inspector at the Yard immediately.
+                    </p>
+<div class="w-32 h-12 opacity-40 grayscale" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXp6t30QtI-PqFGBTmNbd1Q9EIH-aICeTuMK16xcKu1pzdi_Ps1Y8EXqYe2L4FHDWqFHlFzXtSMmVsTAHP0n5Dw5Obm9So5Xu0z_Kj69FfYQlMFvUmrT3tULWzhffYwrOqIizgJiM-CU6PPCcPmF-g_OPkh8GFX0TROs693pxsjW7Fe8DWm3iVX_4RUZPSD2WzKwmvvvd11Z1ObUd_g6QtwZgVyzJTnEL0_o1P-nlVecYIspn2uaB6b4h4tL3BgKHzDIQe3DSaJ4bS');">
+<!-- Placeholder for a signature/seal -->
+<p class="text-center font-serif italic text-lg text-slate-900 select-none">S. Holmes</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-12 flex gap-4">
+<button class="flex items-center gap-3 px-8 py-3 rounded border-2 border-primary text-primary hover:bg-primary hover:text-background-dark transition-all font-bold uppercase tracking-widest text-sm bg-transparent shadow-[0_0_15px_rgba(238,173,43,0.2)]">
+<span class="material-symbols-outlined">folder_open</span>
+                    Return to Case Files
+                </button>
+<button class="flex items-center gap-3 px-8 py-3 rounded bg-white/5 border border-white/10 text-white/80 hover:bg-white/10 transition-all font-bold uppercase tracking-widest text-sm">
+<span class="material-symbols-outlined">download</span>
+                    Download PDF
+                </button>
+</div>
+</main>
+<!-- Page Footer Decorative -->
+<footer class="p-6 text-center text-white/30 text-xs">
+            © 1895 - 221B Coding Collective - Baker Street, London
+        </footer>
+</div>
+</body></html>

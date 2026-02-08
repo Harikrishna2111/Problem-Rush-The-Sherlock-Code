@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investigation Leaderboard | The Sherlock Code</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#121110",
+                        "brass": "#c9a14c",
+                        "parchment": "#e5dcc5",
+                        "charcoal": "#1a1a1a"
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"],
+                        "stamp": ["Special Elite", "system-ui"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --brass-glow: rgba(201, 161, 76, 0.2);
+        }
+        body {
+            font-family: "Newsreader", serif;
+        }
+        .parchment-texture {
+            background-color: #e5dcc5;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC6V6p1BIUGVYDxvXEWtO4hpd8FGqdnRIPZWqCww2e4f9e_dGVcYZiR86LWs9zHm3f57psOLDcJtAjl7_ay3IZzyRDW0BDfexYd5n-PfFt8hlrC-I39-DMnS9xZ9hZN-5AsRcntJynwFlldQzN_NPyjO6Gkmq6s62-hh4HO5WNZltYAHDeKvNBIN1jp_ZNU94J1I0KSHwzUA9Co_h_GXFEdmHiM3ubdE-BbStvXzmmPpVl5Beye0GSbqN23n6MSbLwdPI2IJnKrNXfd);
+        }
+        .fog-overlay {
+            background: linear-gradient(to bottom, rgba(18, 17, 16, 0.6) 0%, rgba(18, 17, 16, 0.9) 100%);
+        }
+        .rank-stamp {
+            font-family: "Special Elite", cursive;
+        }
+        .top-tier-glow {
+            box-shadow: 0 0 15px var(--brass-glow);
+        }
+        .leaderboard-table {
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c9a14c;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-hidden">
+<div class="relative min-h-screen w-full flex flex-col items-center bg-center bg-no-repeat bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdsXiOGhxzI7E8I1PX4ZiP-gkBxlD97ueBb7bsBtFRxXUs9xKvDACGPv2sM9_9HX-TCQtf-L6L4Ml5cYLmF2vIEVPfV5pAZ_-kkTpNjgpiiLk-fH-xGssNQ2G0idn6M4rIOq-xCKQYXICDTPp50BkIxwl5bu4zX9IT7jid7dIownSnj-_RBD-_wMoZghngIq3Iu5invGNSATY6W6FxSI0jQRBrkToASvK7mQO5zdS93trJkUjWZs7FHayDbmiB4mCCNVYxfnxDN4MJ');">
+<div class="absolute inset-0 bg-black/70 fog-overlay"></div>
+<div class="relative z-10 w-full max-w-6xl px-8 pt-12 pb-8 text-center">
+<h1 class="text-primary text-6xl font-bold tracking-tight drop-shadow-lg mb-2">Leaderboard</h1>
+<div class="flex items-center justify-center gap-4">
+<div class="h-[2px] w-16 bg-brass/40"></div>
+<h2 class="text-white/90 text-2xl italic tracking-[0.1em] font-medium">Current Investigation Rankings</h2>
+<div class="h-[2px] w-16 bg-brass/40"></div>
+</div>
+</div>
+<div class="relative z-10 w-full max-w-5xl px-8 flex-1 flex flex-col min-h-0">
+<div class="parchment-texture rounded-sm shadow-2xl border border-brass/40 p-1 flex-1 flex flex-col overflow-hidden mb-8">
+<div class="border-[3px] border-double border-brass/50 h-full flex flex-col p-4">
+<div class="grid grid-cols-12 w-full border-b-2 border-[#4a3f35]/30 pb-4 mb-2 px-6">
+<div class="col-span-2 text-[#4a3f35] font-bold uppercase tracking-widest text-sm">Rank</div>
+<div class="col-span-7 text-[#4a3f35] font-bold uppercase tracking-widest text-sm">Investigative Team</div>
+<div class="col-span-3 text-[#4a3f35] font-bold uppercase tracking-widest text-sm text-right">Total Points</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar px-2">
+<div class="space-y-2 py-2">
+<div class="grid grid-cols-12 items-center px-4 py-5 bg-[#d8ccaf]/40 border border-brass/60 top-tier-glow rounded-sm">
+<div class="col-span-2 rank-stamp text-4xl text-[#221c10] font-bold">01</div>
+<div class="col-span-7 text-[#221c10] text-2xl font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-brass">workspace_premium</span>
+                                    The Baker Street Irregulars
+                                </div>
+<div class="col-span-3 text-[#221c10] text-3xl font-bold text-right font-stamp">4,850</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-5 bg-[#d8ccaf]/40 border border-brass/50 top-tier-glow rounded-sm">
+<div class="col-span-2 rank-stamp text-4xl text-[#221c10] font-bold">02</div>
+<div class="col-span-7 text-[#221c10] text-2xl font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-brass/70">military_tech</span>
+                                    Diogenes Club Elite
+                                </div>
+<div class="col-span-3 text-[#221c10] text-3xl font-bold text-right font-stamp">4,720</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-5 bg-[#d8ccaf]/40 border border-brass/40 top-tier-glow rounded-sm">
+<div class="col-span-2 rank-stamp text-4xl text-[#221c10] font-bold">03</div>
+<div class="col-span-7 text-[#221c10] text-2xl font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-brass/50">military_tech</span>
+                                    Scotland Yard’s Finest
+                                </div>
+<div class="col-span-3 text-[#221c10] text-3xl font-bold text-right font-stamp">4,590</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-4 bg-[#d8ccaf]/20 hover:bg-[#d8ccaf]/30 transition-colors border-b border-[#4a3f35]/10">
+<div class="col-span-2 rank-stamp text-3xl text-[#4a3f35]/80">04</div>
+<div class="col-span-7 text-[#4a3f35] text-xl font-semibold">The Reichenbach Fallen</div>
+<div class="col-span-3 text-[#4a3f35] text-2xl font-bold text-right font-stamp">4,120</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-4 bg-transparent hover:bg-[#d8ccaf]/30 transition-colors border-b border-[#4a3f35]/10">
+<div class="col-span-2 rank-stamp text-3xl text-[#4a3f35]/80">05</div>
+<div class="col-span-7 text-[#4a3f35] text-xl font-semibold">Moriarty's Web</div>
+<div class="col-span-3 text-[#4a3f35] text-2xl font-bold text-right font-stamp">3,980</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-4 bg-[#d8ccaf]/20 hover:bg-[#d8ccaf]/30 transition-colors border-b border-[#4a3f35]/10">
+<div class="col-span-2 rank-stamp text-3xl text-[#4a3f35]/80">06</div>
+<div class="col-span-7 text-[#4a3f35] text-xl font-semibold">Study in Scarlet</div>
+<div class="col-span-3 text-[#4a3f35] text-2xl font-bold text-right font-stamp">3,450</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-4 bg-transparent hover:bg-[#d8ccaf]/30 transition-colors border-b border-[#4a3f35]/10">
+<div class="col-span-2 rank-stamp text-3xl text-[#4a3f35]/80">07</div>
+<div class="col-span-7 text-[#4a3f35] text-xl font-semibold">The Baskerville Hounds</div>
+<div class="col-span-3 text-[#4a3f35] text-2xl font-bold text-right font-stamp">2,890</div>
+</div>
+<div class="grid grid-cols-12 items-center px-4 py-4 bg-[#d8ccaf]/20 hover:bg-[#d8ccaf]/30 transition-colors border-b border-[#4a3f35]/10">
+<div class="col-span-2 rank-stamp text-3xl text-[#4a3f35]/80">08</div>
+<div class="col-span-7 text-[#4a3f35] text-xl font-semibold">Adler's Agency</div>
+<div class="col-span-3 text-[#4a3f35] text-2xl font-bold text-right font-stamp">2,410</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center pb-8">
+<p class="text-primary/60 text-sm tracking-widest italic font-light">
+                    "Updated in real time by the investigation committee"
+                </p>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 w-1/4 h-1/4 bg-primary/5 blur-[120px] pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-1/4 h-1/4 bg-blue-900/10 blur-[100px] pointer-events-none"></div>
+</div>
+
+</body></html>

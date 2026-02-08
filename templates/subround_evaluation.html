@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Evaluation Panel | Admin Bureau</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "brass": "#c49b4d",
+                        "parchment": "#f4ecd8",
+                        "wood-dark": "#1a120b",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --wood-pattern: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHRtySxs9cLoeOHWc6qE7KOpdryb421yc0JSO2P9SUls601a39JcQUJ08tZMCX1aZD1DEp49wwRA_yPRopUTQ4Uo-UyxxF1gnCf3sjNvqrtBDU8Ka4So9MoX2CMAM25Fp3XCyIDUOF0SWh6wsCgTYvZNtGEdef6hgv0W5tpZDM39lLD_2Nk2JjldQnSy3udVEKiwanjJuAJIpm35K4A8543fNPPmGtoPe0VFYYZ-xchz319ua8sZXQ6tSeeeJy4pU9Zxn3GS273GXX');
+            --parchment-texture: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEG4DkdUI4Qkk3pHnIdlNvW23CNN3833XXbF1lN98Vjk_YUVf5PoqKWrcUQaXYwxmkBd_zcOMs8L5gO_fS2Ulc3LlKYmccvVuTtwx1FLvEnx8NCYOYRMiQkUcHVQeaLXjG4AlLqbYnbC0VZ01PSrACxVb8U8SXGPwXHW4W2yzDVvciaWoAGZZnsKp7ptbqDIu8a1_9bY3EN0n9lSD8tthZEJWsKAHGjvwGsqm6UvbXROidar1v6Qzc2zaA7BIZh2Wm715942G4URfj');
+        }
+        .wood-bg {
+            background-color: #1a120b;
+            background-image: radial-gradient(circle at 50% 50%, rgba(26, 18, 11, 0.7) 0%, rgba(10, 7, 4, 1) 100%), var(--wood-pattern);
+            background-size: cover;
+        }
+        .parchment-paper {
+            background-color: #f4ecd8;
+            background-image: var(--parchment-texture);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 100px rgba(184, 134, 11, 0.1);
+        }
+        .toggle-switch {
+            @apply relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-brass/30 transition-colors duration-200 ease-in-out focus:outline-none;
+        }
+        .toggle-knob {
+            @apply pointer-events-none inline-block h-4 w-4 transform rounded-full bg-brass shadow ring-0 transition duration-200 ease-in-out;
+        }
+        .row-solved {
+            background-color: rgba(34, 197, 94, 0.05);
+        }
+        .row-unsolved {
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+    </style>
+</head>
+<body class="wood-bg font-display text-gray-900 min-h-screen p-4 md:p-8">
+<div class="max-w-6xl mx-auto flex flex-col min-h-[90vh]">
+<header class="mb-8 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between border-b border-primary/20 pb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined text-4xl">inventory_2</span>
+<span class="uppercase tracking-[0.3em] text-sm font-bold">Official Records</span>
+</div>
+<h1 class="text-white text-5xl font-black italic tracking-tight">Case Evaluation</h1>
+<p class="text-primary/80 text-xl italic">Sub-Round: The Dancing Men</p>
+</div>
+<div class="mt-6 md:mt-0 flex flex-col items-end">
+<span class="text-white/40 text-xs uppercase tracking-widest mb-1">Authorization Level: Admin</span>
+<div class="flex items-center gap-3 bg-black/40 px-4 py-2 rounded border border-white/10">
+<span class="text-white/80 text-sm font-medium uppercase">Inspector Gregory</span>
+<div class="w-8 h-8 rounded bg-primary/20 border border-primary/40 flex items-center justify-center overflow-hidden">
+<img alt="Admin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjsF7dIcpta7I9Dy1p8gef5daDYUbRYXvd12Dg1T96lbpG7xbCR4MjSzVtAyDRh7_FWD4AmmtrAVO1nxOmdt04tt0jOM7WsyAPaqQeY_3mIfoVwGv1MpjuqiBiIxVjBq2-P0iv6iAC5dTFnWU_7tIWPfSKPL7E91w9MymQWojeH0bb0aDaw3qzGlmkt2ILFRWY2jeSJqYtED5HtAdFE55NfVDDzW_fMfxF4GpFZCOiD6JxK5mhdvQvdt8O-YbnwgdEPK05OWqQnwWs"/>
+</div>
+</div>
+</div>
+</header>
+<main class="parchment-paper flex-1 rounded-sm p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-black/5 pointer-events-none"></div>
+<div class="absolute top-8 right-8 text-black/20 select-none">
+<span class="material-symbols-outlined text-8xl">sticker</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-10">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-black/40">Docket No.</span>
+<span class="text-lg font-bold border-b border-black/20">BM-1895-DM</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-black/40">Status</span>
+<span class="block text-sm font-black text-amber-900 uppercase tracking-widest">In Progress</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b-2 border-black/10">
+<th class="py-4 px-4 text-xs uppercase font-black tracking-widest text-black/60">Team Name</th>
+<th class="py-4 px-4 text-xs uppercase font-black tracking-widest text-black/60">Selected Case</th>
+<th class="py-4 px-4 text-xs uppercase font-black tracking-widest text-black/60">Points</th>
+<th class="py-4 px-4 text-xs uppercase font-black tracking-widest text-black/60 text-center">Solved?</th>
+</tr>
+</thead>
+<tbody class="text-gray-800">
+<tr class="row-solved border-b border-black/5 transition-colors">
+<td class="py-5 px-4 font-bold">The Baker Street Irregulars</td>
+<td class="py-5 px-4 italic">The Dancing Men - Phase 1</td>
+<td class="py-5 px-4">
+<input class="w-20 bg-white/50 border-black/10 focus:ring-brass focus:border-brass rounded text-sm font-bold" type="number" value="100"/>
+</td>
+<td class="py-5 px-4 text-center">
+<button class="toggle-switch bg-green-600/20" role="switch" type="button">
+<span class="translate-x-5 toggle-knob bg-green-600"></span>
+</button>
+</td>
+</tr>
+<tr class="row-unsolved border-b border-black/5 transition-colors">
+<td class="py-5 px-4 font-bold">Moriarty's Web</td>
+<td class="py-5 px-4 italic">The Dancing Men - Phase 1</td>
+<td class="py-5 px-4">
+<input class="w-20 bg-white/50 border-black/10 focus:ring-brass focus:border-brass rounded text-sm font-bold" type="number" value="15"/>
+</td>
+<td class="py-5 px-4 text-center">
+<button class="toggle-switch bg-red-600/10" role="switch" type="button">
+<span class="translate-x-0 toggle-knob bg-gray-400"></span>
+</button>
+</td>
+</tr>
+<tr class="row-solved border-b border-black/5 transition-colors">
+<td class="py-5 px-4 font-bold">The Diogenes Club</td>
+<td class="py-5 px-4 italic">The Dancing Men - Phase 1</td>
+<td class="py-5 px-4">
+<input class="w-20 bg-white/50 border-black/10 focus:ring-brass focus:border-brass rounded text-sm font-bold" type="number" value="85"/>
+</td>
+<td class="py-5 px-4 text-center">
+<button class="toggle-switch bg-green-600/20" role="switch" type="button">
+<span class="translate-x-5 toggle-knob bg-green-600"></span>
+</button>
+</td>
+</tr>
+<tr class="row-unsolved border-b border-black/5 transition-colors">
+<td class="py-5 px-4 font-bold">Scotland Yard Rejects</td>
+<td class="py-5 px-4 italic">The Dancing Men - Phase 1</td>
+<td class="py-5 px-4">
+<input class="w-20 bg-white/50 border-black/10 focus:ring-brass focus:border-brass rounded text-sm font-bold" type="number" value="40"/>
+</td>
+<td class="py-5 px-4 text-center">
+<button class="toggle-switch bg-red-600/10" role="switch" type="button">
+<span class="translate-x-0 toggle-knob bg-gray-400"></span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-16 pt-8 border-t border-black/10 flex flex-col items-center gap-6">
+<button class="bg-transparent border-4 border-brass px-12 py-4 text-black font-black uppercase tracking-[0.2em] hover:bg-brass/10 transition-colors shadow-lg">
+                        Finalize This Case
+                    </button>
+<div class="flex items-center gap-2 text-black/40 text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">warning</span>
+                        Once finalized, results cannot be changed
+                    </div>
+</div>
+</div>
+</main>
+<footer class="mt-8 pb-8 text-center">
+<p class="text-white/20 text-[10px] font-medium uppercase tracking-[0.3em]">
+                Methodical Review Panel | Baker Street Academy Admin Portal | Est. 1895
+            </p>
+</footer>
+</div>
+
+</body></html>

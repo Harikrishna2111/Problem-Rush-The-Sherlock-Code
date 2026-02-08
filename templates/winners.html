@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Closed | Winners Reveal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "brass": "#c49b4d",
+                        "gold-metallic": "#d4af37",
+                        "charcoal": "#0a0a0a",
+                        "victorian-blue": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --wood-pattern: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHRtySxs9cLoeOHWc6qE7KOpdryb421yc0JSO2P9SUls601a39JcQUJ08tZMCX1aZD1DEp49wwRA_yPRopUTQ4Uo-UyxxF1gnCf3sjNvqrtBDU8Ka4So9MoX2CMAM25Fp3XCyIDUOF0SWh6wsCgTYvZNtGEdef6hgv0W5tpZDM39lLD_2Nk2JjldQnSy3udVEKiwanjJuAJIpm35K4A8543fNPPmGtoPe0VFYYZ-xchz319ua8sZXQ6tSeeeJy4pU9Zxn3GS273GXX');
+        }
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(238, 173, 43, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.9) 100%),
+                var(--wood-pattern);
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: overlay;
+        }
+        .spotlight {
+            background: radial-gradient(circle at center, rgba(238, 173, 43, 0.08) 0%, transparent 70%);
+        }
+        .rank-card {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.9), rgba(15, 15, 15, 0.95));
+            border: 1px solid rgba(196, 155, 77, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .rank-card-gold {
+            background: linear-gradient(145deg, rgba(45, 35, 15, 0.95), rgba(20, 15, 5, 0.98));
+            border: 2px solid #c49b4d;
+            box-shadow: 0 0 50px rgba(196, 155, 77, 0.25);
+        }
+        .metallic-text {
+            background: linear-gradient(135deg, #8a6d3b 0%, #d4af37 50%, #8a6d3b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .light-ray {
+            position: absolute;
+            width: 1px;
+            height: 100vh;
+            background: linear-gradient(to bottom, transparent, rgba(238, 173, 43, 0.05), transparent);
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body class="font-display text-gray-200 min-h-screen flex flex-col items-center justify-between py-12 px-6 overflow-hidden">
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="light-ray top-0 left-1/4"></div>
+<div class="light-ray top-0 left-2/4 opacity-50"></div>
+<div class="light-ray top-0 left-3/4"></div>
+<div class="absolute inset-0 spotlight"></div>
+</div>
+<header class="relative z-10 text-center mb-8">
+<div class="flex items-center justify-center gap-6 mb-2">
+<div class="h-px w-24 bg-gradient-to-r from-transparent to-brass/40"></div>
+<span class="material-symbols-outlined text-brass text-4xl">search_check</span>
+<div class="h-px w-24 bg-gradient-to-l from-transparent to-brass/40"></div>
+</div>
+<h1 class="text-white text-7xl md:text-8xl font-light tracking-tight mb-2">Case Closed</h1>
+<p class="text-brass/60 text-xl uppercase tracking-[0.6em] font-medium">The Top Detectives Revealed</p>
+</header>
+<main class="relative z-10 w-full max-w-4xl flex flex-col gap-4 items-center">
+<div class="rank-card rank-card-gold w-full p-8 flex items-center justify-between rounded-sm scale-110 mb-8 mt-4">
+<div class="flex items-center gap-8">
+<div class="flex flex-col items-center">
+<span class="text-brass text-sm uppercase tracking-widest font-bold mb-1">Rank</span>
+<span class="metallic-text text-7xl font-black italic">01</span>
+</div>
+<div>
+<h2 class="text-white text-4xl font-bold tracking-tight mb-1">The Baker Street Irregulars</h2>
+<p class="text-brass/70 uppercase tracking-[0.2em] text-sm">Case Solved with Precision</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-brass/40 text-xs uppercase tracking-widest mb-1">Characters Used</p>
+<p class="text-white text-3xl font-mono">142</p>
+</div>
+</div>
+<div class="rank-card w-full max-w-3xl p-6 flex items-center justify-between rounded-sm">
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-brass/40 text-[10px] uppercase tracking-widest font-bold">Rank</span>
+<span class="text-white/80 text-4xl font-black italic">02</span>
+</div>
+<div>
+<h3 class="text-white text-2xl font-bold tracking-tight">The Diogenes Club</h3>
+<p class="text-white/30 uppercase tracking-[0.2em] text-[10px]">Elite Deduction Unit</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white/20 text-[10px] uppercase tracking-widest mb-1">Characters Used</p>
+<p class="text-white/80 text-2xl font-mono">189</p>
+</div>
+</div>
+<div class="rank-card w-full max-w-3xl p-6 flex items-center justify-between rounded-sm">
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-brass/40 text-[10px] uppercase tracking-widest font-bold">Rank</span>
+<span class="text-white/80 text-4xl font-black italic">03</span>
+</div>
+<div>
+<h3 class="text-white text-2xl font-bold tracking-tight">Moriarty's Web</h3>
+<p class="text-white/30 uppercase tracking-[0.2em] text-[10px]">Mathematical Precision</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white/20 text-[10px] uppercase tracking-widest mb-1">Characters Used</p>
+<p class="text-white/80 text-2xl font-mono">256</p>
+</div>
+</div>
+<div class="rank-card w-full max-w-3xl p-6 flex items-center justify-between rounded-sm opacity-80">
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-brass/40 text-[10px] uppercase tracking-widest font-bold">Rank</span>
+<span class="text-white/60 text-4xl font-black italic">04</span>
+</div>
+<div>
+<h3 class="text-white/80 text-2xl font-bold tracking-tight">Scotland Yard Rejects</h3>
+<p class="text-white/20 uppercase tracking-[0.2em] text-[10px]">Independent Investigation</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white/20 text-[10px] uppercase tracking-widest mb-1">Characters Used</p>
+<p class="text-white/60 text-2xl font-mono">312</p>
+</div>
+</div>
+<div class="rank-card w-full max-w-3xl p-6 flex items-center justify-between rounded-sm opacity-60">
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-brass/40 text-[10px] uppercase tracking-widest font-bold">Rank</span>
+<span class="text-white/60 text-4xl font-black italic">05</span>
+</div>
+<div>
+<h3 class="text-white/80 text-2xl font-bold tracking-tight">The 221B Collective</h3>
+<p class="text-white/20 uppercase tracking-[0.2em] text-[10px]">Methodical Approach</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white/20 text-[10px] uppercase tracking-widest mb-1">Characters Used</p>
+<p class="text-white/60 text-2xl font-mono">348</p>
+</div>
+</div>
+</main>
+<footer class="relative z-10 text-center max-w-2xl mt-12 border-t border-white/5 pt-8">
+<p class="text-white/30 text-lg italic font-display mb-4">
+            "When you have eliminated the impossible, whatever remains must be the truth."
+        </p>
+<div class="flex items-center justify-center gap-4 text-white/10 text-[10px] uppercase tracking-[0.5em] font-light">
+<span>Problem Rush: The Sherlock Code</span>
+<span class="w-1 h-1 bg-white/20 rounded-full"></span>
+<span>Final Dossier 1895</span>
+</div>
+</footer>
+
+</body></html>

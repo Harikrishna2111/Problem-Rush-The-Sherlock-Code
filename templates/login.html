@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Problem Rush: The Sherlock Code</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#161411",
+                        "brass": "#c9a14c",
+                        "parchment": "#e5dcc5"
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Newsreader", serif
+    }
+.parchment-texture {
+    background-color: #e5dcc5;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC6V6p1BIUGVYDxvXEWtO4hpd8FGqdnRIPZWqCww2e4f9e_dGVcYZiR86LWs9zHm3f57psOLDcJtAjl7_ay3IZzyRDW0BDfexYd5n-PfFt8hlrC-I39-DMnS9xZ9hZN-5AsRcntJynwFlldQzN_NPyjO6Gkmq6s62-hh4HO5WNZltYAHDeKvNBIN1jp_ZNU94J1I0KSHwzUA9Co_h_GXFEdmHiM3ubdE-BbStvXzmmPpVl5Beye0GSbqN23n6MSbLwdPI2IJnKrNXfd)
+    }
+.fog-overlay {
+    background: linear-gradient(to bottom, rgba(22, 20, 17, 0.4) 0%, rgba(22, 20, 17, 0.8) 100%)
+    }
+.metallic-button {
+    background: linear-gradient(135deg, #eead2b 0%, #c9a14c 50%, #b38d39 100%);
+    box-shadow: 0 4px 15px rgba(238, 173, 43, 0.3);
+    transition: all 0.3s ease
+    }
+.metallic-button:hover {
+    box-shadow: 0 0 20px rgba(238, 173, 43, 0.6);
+    filter: brightness(1.1)
+    }</style>
+</head>
+<body class="bg-background-dark text-white overflow-hidden font-display">
+<!-- Atmospheric Background Wrapper -->
+<div class="relative min-h-screen w-full flex items-center justify-center bg-center bg-no-repeat bg-cover" data-alt="Moody 19th-century London street at night with thick fog and amber gaslight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdsXiOGhxzI7E8I1PX4ZiP-gkBxlD97ueBb7bsBtFRxXUs9xKvDACGPv2sM9_9HX-TCQtf-L6L4Ml5cYLmF2vIEVPfV5pAZ_-kkTpNjgpiiLk-fH-xGssNQ2G0idn6M4rIOq-xCKQYXICDTPp50BkIxwl5bu4zX9IT7jid7dIownSnj-_RBD-_wMoZghngIq3Iu5invGNSATY6W6FxSI0jQRBrkToASvK7mQO5zdS93trJkUjWZs7FHayDbmiB4mCCNVYxfnxDN4MJ');">
+<!-- Darkening and Fog Overlay -->
+<div class="absolute inset-0 bg-black/60 fog-overlay"></div>
+<!-- Main Content Container -->
+<div class="relative z-10 w-full max-w-[440px] px-6">
+<!-- Branding Header -->
+<div class="text-center mb-10">
+<h1 class="text-primary text-5xl font-bold tracking-tight drop-shadow-md">Problem Rush</h1>
+<div class="flex items-center justify-center gap-2 mt-1">
+<div class="h-px w-8 bg-primary/40"></div>
+<h2 class="text-white/80 text-xl italic tracking-wide font-medium">The Sherlock Code</h2>
+<div class="h-px w-8 bg-primary/40"></div>
+</div>
+</div>
+<!-- Login Card (Case File Style) -->
+<div class="parchment-texture p-1 rounded-sm shadow-2xl border border-brass/30">
+<div class="bg-transparent border-[3px] border-double border-brass/50 p-8 flex flex-col items-center">
+<!-- Card Icon -->
+<div class="mb-6 text-[#4a3f35] opacity-80">
+<span class="material-symbols-outlined text-5xl">folder_managed</span>
+</div>
+<p class="text-[#4a3f35] font-bold text-sm uppercase tracking-widest mb-8 border-b border-[#4a3f35]/20 pb-1">Confidential Case File</p>
+<form class="w-full space-y-6">
+<!-- Team Name Input -->
+<div class="space-y-1">
+<label class="text-[#4a3f35] text-xs font-bold uppercase tracking-tighter block ml-1">Identity of Investigator</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4a3f35]/50 text-xl group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-[#fdfaf3]/50 border-b-2 border-[#4a3f35]/20 border-t-0 border-x-0 focus:border-primary focus:ring-0 text-[#221c10] placeholder:text-[#4a3f35]/40 text-lg transition-all" placeholder="Team Name" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-1">
+<label class="text-[#4a3f35] text-xs font-bold uppercase tracking-tighter block ml-1">Secret Cipher</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4a3f35]/50 text-xl group-focus-within:text-primary transition-colors">encrypted</span>
+<input class="w-full pl-10 pr-4 py-3 bg-[#fdfaf3]/50 border-b-2 border-[#4a3f35]/20 border-t-0 border-x-0 focus:border-primary focus:ring-0 text-[#221c10] placeholder:text-[#4a3f35]/40 text-lg transition-all" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="metallic-button w-full py-4 text-[#221c10] font-bold text-xl uppercase tracking-widest rounded-sm mt-4 flex items-center justify-center gap-2 group" type="submit">
+<span>Enter the Case</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Link -->
+<div class="mt-8">
+<a class="text-[#4a3f35]/60 hover:text-primary text-sm italic transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">key_visualizer</span>
+                            Admin Access
+                        </a>
+</div>
+</div>
+</div>
+<!-- Footer Text -->
+<div class="mt-12 text-center">
+<p class="text-primary/40 text-sm tracking-[0.2em] uppercase italic">"The game is afoot."</p>
+</div>
+</div>
+<!-- Ambient Lighting Effect (Bottom Right) -->
+<div class="absolute bottom-0 right-0 w-1/3 h-1/3 bg-primary/10 blur-[120px] pointer-events-none"></div>
+<!-- Ambient Lighting Effect (Top Left) -->
+<div class="absolute top-0 left-0 w-1/4 h-1/4 bg-blue-900/10 blur-[100px] pointer-events-none"></div>
+</div>
+</body></html>

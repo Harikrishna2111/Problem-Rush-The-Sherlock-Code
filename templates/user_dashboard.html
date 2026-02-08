@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detective Investigation Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eead2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221c10",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Newsreader", serif
+    }
+.wood-texture {
+    background-color: #221c10;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAEKAbJor_r4L0ULtOYSYgHB0pJLJuj5aF46ZpW9scEYiseO8F9PsCgBRhhLDpnalfNapTnocsyHi_m_-yrH1Y7le_wi3K_EMKcBeQZbukSW5Q-RSCT5AuK2k5fnRKgEZMaHBHtTJA5BtzjfVIb0l1pV6nSXotpWztgH2FpF_RDltVfs1T4CzxqOhxnkY6DMWAZ0ty13JXQy0SLKm9B4oAYPquBUNesel3pC_pU_0_Mn7Jm2y_QKJ_Tzq7EnNIsXPD3ZGiGtFACZKAG)
+    }
+.parchment {
+    background-color: #f2e8cf;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCzFKowczK0VBIyg_gAzTl7uwU8Iou0uCVGYlcQJdn2qCU7J-N27jnhBt6X0F1ZqMSzxiWXt4E7qjyHQIdhGJmB1ERUIr2YkZ_4TyNmWnm6dsPy1Q1kqvaUXXiU6AqlbcohM8bteIzjLS9sIXPzu1TzAal15F0G-JRl9UuF4wqnbD4nTJbMYS0tt6B37d8uJLnChML3kmXgphIu5VM19h42j_Gg8mLNAuRCSeZp1uLlgtlyHER3VbADbrzQ3b9GOr4vkEF9SvV7OCwL);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5)
+    }
+.brass-button {
+    background: linear-gradient(145deg, #eead2b, #c58d1f);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3), 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid #9e6f15;
+    transition: all 0.2s ease
+    }
+.brass-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #ffc54d, #eead2b);
+    transform: translatey(-1px)
+    }
+.brass-button:disabled {
+    background: linear-gradient(145deg, #483c23, #332b1a);
+    border: 1px solid #221c10;
+    color: #675532;
+    cursor: not-allowed
+    }
+.wax-seal {
+    background: radial-gradient(circle at 30% 30%, #a51d1d, #7b1515);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fcc;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    border: 2px solid #6b1212
+    }
+.stamp-effect {
+    transform: rotate(-3deg);
+    border: 2px solid #5e4e3a;
+    color: #5e4e3a;
+    padding: 4px 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    mix-blend-mode: multiply
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col wood-texture dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b-2 border-solid border-[#483c23] bg-[#1a150d]/80 backdrop-blur-sm px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">search_check</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight uppercase italic">Problem Rush – The Sherlock Code</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="flex gap-4 items-center">
+<div class="flex flex-col items-end mr-2">
+<span class="text-xs text-primary/70 uppercase tracking-widest font-bold">Investigator</span>
+<span class="text-white font-bold">Baker Street Irregulars</span>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded h-9 px-4 bg-primary text-[#221c11] text-sm font-bold leading-normal tracking-wide brass-button">
+<span class="truncate">Logout</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="Victorian profile silhouette of a detective" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEPQp_RK_R682O3sZ1YrnIN2hylSmgACqf89zPtF0WFo32at4ZShwdDnFBLSq96qz350IkKVIZGspJ4GHDmzNqbszRIKD-ZDeHJOuJKricD8CYxCnoGQ-9xn4GcaFoPa6YfcOkEVvRRbL75KW3AenGZsnd459fr5Fggf7UECY4YJEZWsznJ5U5J-61FUt4CtKyDfmXutlBmTdqm_1GpTtG8bEJlikatvmzb8L1nPRm1e-cOv0b4GO-W2mtpJeJWBR-TbiekrjJ7U4X");'></div>
+</div>
+</header>
+<main class="px-4 md:px-20 lg:px-40 flex flex-1 justify-center py-10">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<!-- Welcome Section -->
+<div class="flex flex-wrap justify-between gap-3 p-4 mb-8">
+<div class="flex min-w-72 flex-col gap-1">
+<h1 class="text-white text-5xl font-black leading-tight tracking-[-0.033em] italic underline decoration-primary/30 decoration-4 underline-offset-8">
+                                Welcome, Detective [Baker Street Irregulars]
+                            </h1>
+<p class="text-primary/80 text-lg font-medium leading-normal mt-4 italic">
+                                "The game is afoot. Examine your case files carefully, for the smallest detail may hold the key."
+                            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4">
+<!-- Case Files Area -->
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Round 1 Card -->
+<div class="flex flex-col parchment rounded-sm p-1 transition-transform hover:-translate-y-1">
+<div class="border-2 border-[#5e4e3a]/20 h-full flex flex-col p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="wax-seal size-16 rotate-12 flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-xl">priority_high</span>
+<span class="text-[8px]">URGENT</span>
+</div>
+<div class="stamp-effect text-xs">Case #842-A</div>
+</div>
+<div class="flex-grow">
+<h3 class="text-[#2c2419] text-2xl font-black leading-tight mb-2 border-b-2 border-[#5e4e3a]/20 pb-1">Round 1 – The Case Files</h3>
+<p class="text-[#4a3f31] text-sm uppercase font-bold tracking-tighter mb-4 italic">Status: Active - Investigation in progress</p>
+<p class="text-[#5e4e3a] text-base leading-relaxed mb-6 italic font-medium">
+                                            Decrypt the cipher left at the scene of the crime. Initial algorithms must be completed to unlock the truth buried in the city's archives.
+                                        </p>
+</div>
+<button class="w-full brass-button text-[#221c11] py-3 rounded-sm font-bold text-lg uppercase tracking-widest flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">folder_open</span>
+                                        Open Case
+                                    </button>
+</div>
+</div>
+<!-- Round 2 Card -->
+<div class="flex flex-col parchment rounded-sm p-1 opacity-80 grayscale-[0.2]">
+<div class="border-2 border-[#5e4e3a]/20 h-full flex flex-col p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-[#333] size-16 rotate-[-5deg] flex items-center justify-center rounded-full border-4 border-[#1a150d] text-gray-400">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div class="stamp-effect text-xs text-red-900 border-red-900 rotate-12">RESTRICTED</div>
+</div>
+<div class="flex-grow">
+<h3 class="text-[#2c2419] text-2xl font-black leading-tight mb-2 border-b-2 border-[#5e4e3a]/20 pb-1">Round 2 – Final Deduction</h3>
+<p class="text-red-800 text-sm uppercase font-bold tracking-tighter mb-4 italic">Status: Locked - Awaiting further clues</p>
+<p class="text-[#5e4e3a] text-base leading-relaxed mb-6 italic font-medium">
+                                            The ultimate challenge remains shrouded in mystery. Collect all evidence from the first round to gain access to the Professor's inner sanctum.
+                                        </p>
+</div>
+<button class="w-full brass-button py-3 rounded-sm font-bold text-lg uppercase tracking-widest flex items-center justify-center gap-2" disabled="">
+<span class="material-symbols-outlined">visibility_off</span>
+                                        Access Denied
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Sidebar / Stats Panel -->
+<div class="flex flex-col gap-6">
+<!-- Points Panel -->
+<div class="parchment p-1 rounded-sm rotate-1">
+<div class="border-2 border-dashed border-[#5e4e3a]/40 p-6 flex flex-col items-center text-center">
+<h2 class="text-[#5e4e3a] text-xl font-bold uppercase tracking-[0.2em] mb-4 border-b border-[#5e4e3a] w-full pb-2">Record of Merits</h2>
+<p class="text-[#5e4e3a] text-sm font-bold uppercase mb-1">Total Intelligence Points</p>
+<div class="relative py-4">
+<p class="text-[#2c2419] text-7xl font-black tracking-tighter leading-none" style="font-family: 'Courier New', Courier, monospace;">
+                                            1,250
+                                        </p>
+<div class="absolute -top-1 -right-8 rotate-12">
+<span class="material-symbols-outlined text-green-700 text-4xl">verified</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-green-800 font-bold mb-6 italic">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+15% efficiency since last log</span>
+</div>
+<div class="w-full h-px bg-[#5e4e3a]/20 mb-4"></div>
+<a class="group flex items-center gap-2 text-[#5e4e3a] hover:text-primary transition-colors italic font-bold text-lg underline decoration-1 underline-offset-4 decoration-dotted" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">leaderboard</span>
+                                        View Global Telegram
+                                    </a>
+</div>
+</div>
+<!-- Clues Panel -->
+<div class="bg-[#1a150d] border border-primary/20 p-6 rounded-lg">
+<h3 class="text-primary text-sm font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+                                    Recent Telegraphs
+                                </h3>
+<ul class="space-y-4">
+<li class="border-l-2 border-primary/30 pl-4 py-1">
+<p class="text-white text-sm italic">"The Moriarty link has been confirmed."</p>
+<span class="text-[10px] text-primary/50 uppercase">10 minutes ago</span>
+</li>
+<li class="border-l-2 border-primary/30 pl-4 py-1">
+<p class="text-white text-sm italic">"Round 1 documentation updated."</p>
+<span class="text-[10px] text-primary/50 uppercase">1 hour ago</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Vignette Decoration -->
+<footer class="h-20 bg-gradient-to-t from-black/60 to-transparent pointer-events-none fixed bottom-0 w-full"></footer>
+</div>
+</div>
+</body></html>
